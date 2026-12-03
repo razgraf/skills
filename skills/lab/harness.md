@@ -12,6 +12,7 @@ Keep the app to these files. Each one is small, and none is committed.
   lab.css                 a lab-owned stylesheet, only when the CSS pipeline needs one
   parts/lab.tsx           the chrome every room repeats
   parts/showcase-download.tsx   the Download buttons under a showcase (recorder.md)
+  parts/guides.tsx        the grid launcher and overlay, only with GuideFrame on (setup.md)
   rooms/<name>.tsx        one per room, default export
   rooms/<name>.*          the room's companions: .showcase.tsx, .showcase.css, .css, .data.ts
   rooms/<name>/           a folder for a room that needs more modules
@@ -30,7 +31,7 @@ Keep the app to these files. Each one is small, and none is committed.
 - `root` is the `.lab` folder as an absolute path, taken from the config file's own location. A literal `".lab"` resolves against the working directory.
 - `server` sets `host: "127.0.0.1"`, the profile's `port`, `strictPort: true` and `fs.allow` on the workspace root, so rooms can import source from anywhere in the repo.
 - `cacheDir` is `node_modules/.vite-lab` at the workspace root. A host that is itself a Vite app otherwise shares `node_modules/.vite` with the lab, and each server's start throws away the other's pre-bundled dependencies.
-- `optimizeDeps.entries` is `index.html` alone. Vite otherwise scans every HTML file under its root, finds `publish/<room>.html`, fails to resolve its `app.js` and skips dependency pre-bundling for the whole lab.
+- `optimizeDeps.entries` is `index.html` alone, relative to `root`. Vite otherwise scans every HTML file under its root, finds `publish/<room>.html`, fails to resolve its `app.js` and skips dependency pre-bundling for the whole lab.
 - Use `@vitejs/plugin-react`. It compiles JSX with the automatic runtime whatever the nearest `tsconfig.json` says. Vite applies the tsconfig closest to each source file, and Next.js 15 and older, like many shared packages, set `jsx` to `preserve` there. Without the plugin that reaches the browser as raw JSX and the page is blank.
 - The lab never reads the host's framework config (`next.config.*`, `vite.config.*`). It takes single facts from the profile instead.
 - The publish config spreads this one (`publish-artifact.md`), so the default export must be spreadable. `defineConfig` with an object is fine. A function is not.
@@ -107,18 +108,22 @@ A page titled "Lab" with one link per room: the emoji, the name and the descript
 
 `main.tsx` draws the header above every room. A room never draws its own.
 
-- It is inline at the top of the page, in normal flow, as wide as `.lab-page`. Not sticky and not fixed, so it scrolls away with the content and never covers the subject.
-- A 1px `--lab-border` line closes it, with 16px above the line and 32px below, so the header reads as chrome and not as the room's first section.
-- Left: the back link to the root page, an arrow-left line icon and the word "Lab". Then a divider, 1px wide and 16px tall in `--lab-border`. Then the emoji and the room name in semibold.
-- Every label and icon in the header is `--lab-text`, which is black in a light theme and white in a dark one. Nothing in it is muted or tinted. Only the two lines, the border and the divider, use `--lab-border`.
-- Right: the theme toggle, only when the profile lists more than one theme. It is a 28px square icon button with a 1px `--lab-border` outline, a sun in a light theme and a moon in a dark one. Its `aria-label` names the active theme. With more than two themes, print the theme's name beside the icon.
-- The icons are inline SVGs, 16px, stroked in `currentColor`. The header adds no icon dependency and never uses a text arrow.
-- Hover is quiet, only under `@media (hover: hover)`, and never changes a color. The arrow slides 2px left over 150ms, and the toggle's background goes to `--lab-surface`. Both have a `--lab-accent` focus ring.
+- It is inline at the top of the page, in normal flow, with the same `max-width` as `.lab-page`. Not sticky and not fixed, so it scrolls away with the content and never covers the subject.
+- A 1px `--lab-border` line closes it, as a `border-bottom`, with 16px above the line and 32px below, so the header reads as chrome and not as the room's first section.
+- Left: the back link to the root page, an arrow-left line icon and the word "Lab", 6px apart. Then a divider, 1px wide and 16px tall in `--lab-border`, with 12px on each side. Then the emoji and the room name in semibold, 8px apart. Text is 14px.
+- Every label and icon in the header is black in a light theme and white in a dark one: `#000000` or `#ffffff`, whatever the profile maps `--lab-text` to. Nothing in it is muted or tinted. Only the two lines, the border and the divider, use `--lab-border`.
+- Right: the theme toggle, only when the profile lists more than one theme. It is a 28px square icon button with a 1px `--lab-border` border and an 8px radius, a sun in a light theme and a moon in a dark one. Its `aria-label` names the active theme ("Theme: light. Switch theme"). With more than two themes, print the theme's name beside the icon.
+- The icons are inline SVGs, 16px, stroked in `currentColor` at 1.75. The header adds no icon dependency and never uses a text arrow.
+- Hover is quiet, only under `@media (hover: hover)`, and never changes a text or icon color. The arrow slides 2px left over 150ms, and the toggle's background goes to `--lab-surface`. Both have a 2px `--lab-accent` focus ring, offset 2px.
 - A published room has no header (`publish-artifact.md`).
 
 ### The dial panel's room
 
-DialKit's panel is fixed at the top right, about 280px wide. Left alone it covers the theme toggle and the right end of a playground stage. While a room has a panel open, on a window 1100px or wider, give `body` enough right padding to clear the panel and its gutters. Under that width, mount `DialRoot` with `defaultOpen={false}`, so the subject is on screen first.
+DialKit's panel is fixed at the top right, 16px from each edge and 280px wide, and as tall as the window lets it be. Left alone it covers the theme toggle, the right end of a playground stage and the round buttons in the bottom right corner. Find the panel's selectors in the running page, then:
+
+- **Width.** On a window 1100px or wider, while a room's panel is open, give `body` a right padding of 312px (16 + 280 + 16).
+- **Height.** Cap the panel so it ends 16px above the topmost round button. With Agentation and the grid launcher both on, that is `max-height: calc(100vh - 148px)`. DialKit sets the height inline, so the rule needs `!important`. The panel scrolls inside.
+- **Narrow windows.** Under 1100px, mount `DialRoot` with `defaultOpen={false}`, so the subject is on screen first. The collapsed panel is a 42px bubble in the same corner. Give the header 42px of right padding while a panel exists, or the bubble covers the toggle.
 
 ## Chrome
 
@@ -137,9 +142,9 @@ Everything the lab draws around a subject uses these variables and no other colo
 | `--lab-mono` | `ui-monospace, SFMono-Regular, monospace` | same |
 | `--lab-radius` | `12px` | same |
 
-The profile may map any of them to a project token (`--lab-bg: var(--color-page, #ffffff)`), so the lab sits on the product's own ground. Keep the default as the fallback. Some build tools drop a theme variable nothing else uses, and the mapping would then resolve to nothing. A mapped variable follows the project's themes for free. An unmapped one takes the light or the dark column, by how the profile marks the active theme.
+The profile may map any of them to a project token (`--lab-bg: var(--color-page, #ffffff)`), so the lab sits on the product's own ground. Keep the default as the fallback: the light value on `:root`, the dark value on the dark selector. Some build tools drop a theme variable nothing else uses, and the mapping would then resolve to nothing. A mapped variable follows the project's themes for free. An unmapped one takes the light or the dark column, by how the profile marks the active theme.
 
-Chrome text is written as it should read. Never set `text-transform: uppercase` or `letter-spacing` on a label, a section title or anything else the lab draws, unless the developer asks for it. Section titles are sentence case, in the weight and size that set them apart.
+Chrome text is written as it should read. Never set `text-transform: uppercase` or `letter-spacing` on a label, a section title or anything else the lab draws, unless the developer asks for it. Section titles are sentence case, 13px semibold in `--lab-muted`.
 
 Chrome is what the lab draws: labels, section titles, stages, the header. What a room renders as its subject is not chrome. A room that reproduces a product layout may use the product's own layout classes for it.
 

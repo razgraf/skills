@@ -113,8 +113,16 @@ In-page annotation for agents, at https://agentation.com. The package is `agenta
 
 A layout grid, rulers and guides overlay, at https://github.com/Dinil-Thilakarathne/guide-frame. The package is `@guideframe/react`. It needs React 19.
 
-- **Mount.** Render `GuideframeGrid` with `rulers` once in `main.tsx`, with the profile's grid numbers. It takes numbers, not CSS variables, so the profile repeats the grid's values. With no grid in the profile, mount it with rulers only, or it draws its own default columns.
-- **Keep it out of the way.** A room opens clean, so the overlay starts hidden. Its toolbar and Agentation's both default to the bottom right corner. Move one. In 0.3 the props are `defaultVisible` and `issueToolbarPosition`. The full option list is in the README of `@guideframe/core`, not in the React package's.
+- **Mount.** Render `Guides` from `parts/guides.tsx` once in `main.tsx`, after the room. It is a launcher button plus the overlay. GuideFrame has no collapsed state of its own, so `GuideframeGrid` is mounted only while the launcher is on, and a room opens clean.
+- **The launcher.** A round button, the twin of Agentation's collapsed one, stacked right above it. Its class is `lab-guides`.
+  - Fixed at the bottom right. Measure Agentation's button in the running page and match its size, right offset, background, shadows and `z-index`, then sit 8px above it. Agentation renders inside an open shadow root on `<agentation-toolbar>`, so a plain `document.querySelector` does not find the button. In Agentation 3.1 it is 44px at right 20 and bottom 20, `#1a1a1a`, at `z-index` 100000, which puts the launcher at right 20 and bottom 72. With Agentation off, use those same values and put the launcher in the corner itself, at bottom 20.
+  - A 44px circle in Agentation's own dark background with a white icon, in every theme. This is the one piece of lab chrome that does not use `--lab-*` colors. Two soft black shadows lift it off the page.
+  - The icon is a rounded square crossed by two lines each way, an inline SVG at 20px in `currentColor`.
+  - It is a real toggle button with `aria-pressed` and a fixed `aria-label`, "Layout guides". While on, its background lightens to `#404040`. No hover color. It has a 2px `--lab-accent` focus ring.
+  - That `z-index` keeps it above the dial panel and below the overlay's own panels.
+- **The overlay.** `GuideframeGrid` with `rulers` and the profile's grid numbers. It takes numbers, not CSS variables, so the profile repeats the grid's values. With no grid in the profile, pass `rulers` and `columns={0}`. `rulers` alone still draws GuideFrame's default 12 columns.
+- **Its toolbar** opens to the left of the launcher, centred on it, so it covers neither button. With a 44px launcher at right 20 and bottom 72, and a 40px toolbar, that is right 72 and bottom 74. In 0.3 the prop is `issueToolbarPosition`. The full option list is in the README of `@guideframe/core`, not in the React package's.
+- **Not in a film or a published room.** The recorder hides the launcher, and a publish entry leaves `Guides` out.
 - **Without it.** No grid or rulers over a room. Spacing is checked by measuring only.
 
 ### stageshow

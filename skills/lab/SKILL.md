@@ -51,7 +51,7 @@ If none exists, the project has no lab yet. Run setup first, then carry on with 
 
 `/lab <room>` means:
 
-1. Read `lab-rooms/profile.md` and [harness.md](harness.md), and make `.lab/` match them.
+1. Read `lab-rooms/profile.md` and [harness.md](harness.md), and make `.lab/` match them. When a rule in this skill has changed since the lab was generated, rewrite the profile lines the change makes false in the same pass.
 2. Read `lab-rooms/rooms/<room>.md`. If it does not exist, write it with [add-room.md](add-room.md) first.
 3. Write `.lab/rooms/<room>.tsx` and its companions to the spec, and register the room.
 4. Start the server in the background. Reuse a running one only when the process on the profile's port was started from this workspace. Every lab answers with the same title, so the page alone does not tell you. Open `http://127.0.0.1:<port>/?room=<room>` in your browser tool. With no browser tool, skip to step 6 and say the checks were not run.
@@ -71,7 +71,7 @@ A developer who asks for a room in plain words ("show me the button", "I want to
 - **Dials reach the component through its own inputs.** A dial sets a CSS custom property the component already reads, on the playground's wrapper. If no custom property covers the value, the dial sets a prop. If neither does, the value is hard-coded. Report it and stop there. Never patch the component from the lab, and never restyle it from outside to fake the dial.
 - **Every playground with token dials has a "Copy tokens" action.** It writes the changed custom properties as one CSS block to the clipboard and the console, on the selector the profile names.
 - **The harness draws the room header**, not the room: a back link to the root page, the emoji and the name, inline at the top. See [harness.md](harness.md).
-- **Lab chrome uses `--lab-*` variables only.** Labels, section titles, stages and the header never borrow the project's classes or tokens directly. The profile may map a `--lab-*` variable to a project token. The subject a room renders is not chrome, and uses whatever the product uses.
+- **Lab chrome uses `--lab-*` variables only.** Labels, section titles, stages and the header never borrow the project's classes or tokens directly. The profile may map a `--lab-*` variable to a project token. The subject a room renders is not chrome, and uses whatever the product uses. The two exceptions are the header's text, which is plain black or white, and the grid launcher, which copies Agentation's button.
 - **No uppercase labels and no letter-spacing** in anything the lab draws, unless the developer asks. Write a label as it should read.
 - **A tool the profile turned off is skipped everywhere.** [setup.md](setup.md) says what a room loses without each one.
 - **Every showcase has its Download buttons**, when stageshow is on. See [recorder.md](recorder.md).
