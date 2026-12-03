@@ -72,6 +72,7 @@ A developer who asks for a room in plain words ("show me the button", "I want to
 - **Every playground with token dials has a "Copy tokens" action.** It writes the changed custom properties as one CSS block to the clipboard and the console, on the selector the profile names.
 - **The harness draws the room header**, not the room: a back link to the root page, the emoji and the name, inline at the top. See [harness.md](harness.md).
 - **Lab chrome uses `--lab-*` variables only.** Labels, section titles, stages and the header never borrow the project's classes or tokens directly. The profile may map a `--lab-*` variable to a project token. The subject a room renders is not chrome, and uses whatever the product uses.
+- **No uppercase labels and no letter-spacing** in anything the lab draws, unless the developer asks. Write a label as it should read.
 - **A tool the profile turned off is skipped everywhere.** [setup.md](setup.md) says what a room loses without each one.
 - **Every showcase has its Download buttons**, when stageshow is on. See [recorder.md](recorder.md).
 - **Measure, never judge by eye.** Checks read `getBoundingClientRect` and `getComputedStyle` in the page. A room passes with no console errors.

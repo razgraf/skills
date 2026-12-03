@@ -109,10 +109,11 @@ A page titled "Lab" with one link per room: the emoji, the name and the descript
 
 - It is inline at the top of the page, in normal flow, as wide as `.lab-page`. Not sticky and not fixed, so it scrolls away with the content and never covers the subject.
 - A 1px `--lab-border` line closes it, with 16px above the line and 32px below, so the header reads as chrome and not as the room's first section.
-- Left: the back link to the root page, an arrow-left line icon and the word "Lab" in `--lab-muted`. Then a divider, 1px wide and 16px tall in `--lab-border`. Then the emoji and the room name in semibold `--lab-text`.
+- Left: the back link to the root page, an arrow-left line icon and the word "Lab". Then a divider, 1px wide and 16px tall in `--lab-border`. Then the emoji and the room name in semibold.
+- Every label and icon in the header is `--lab-text`, which is black in a light theme and white in a dark one. Nothing in it is muted or tinted. Only the two lines, the border and the divider, use `--lab-border`.
 - Right: the theme toggle, only when the profile lists more than one theme. It is a 28px square icon button with a 1px `--lab-border` outline, a sun in a light theme and a moon in a dark one. Its `aria-label` names the active theme. With more than two themes, print the theme's name beside the icon.
 - The icons are inline SVGs, 16px, stroked in `currentColor`. The header adds no icon dependency and never uses a text arrow.
-- Hover is quiet and only under `@media (hover: hover)`. The link and the toggle go from `--lab-muted` to `--lab-text` over 150ms, and the arrow slides 2px left. Both have a `--lab-accent` focus ring.
+- Hover is quiet, only under `@media (hover: hover)`, and never changes a color. The arrow slides 2px left over 150ms, and the toggle's background goes to `--lab-surface`. Both have a `--lab-accent` focus ring.
 - A published room has no header (`publish-artifact.md`).
 
 ### The dial panel's room
@@ -128,7 +129,7 @@ Everything the lab draws around a subject uses these variables and no other colo
 | `--lab-bg` | `#ffffff` | `#0b0b0c` |
 | `--lab-surface` | `#f5f5f5` | `#161618` |
 | `--lab-border` | `#e5e5e5` | `#2a2a2e` |
-| `--lab-text` | `#171717` | `#ededed` |
+| `--lab-text` | `#000000` | `#ffffff` |
 | `--lab-muted` | `#737373` | `#a1a1a1` |
 | `--lab-accent` | `#2563eb` | `#60a5fa` |
 | `--lab-danger` | `#dc2626` | `#f87171` |
@@ -137,6 +138,8 @@ Everything the lab draws around a subject uses these variables and no other colo
 | `--lab-radius` | `12px` | same |
 
 The profile may map any of them to a project token (`--lab-bg: var(--color-page, #ffffff)`), so the lab sits on the product's own ground. Keep the default as the fallback. Some build tools drop a theme variable nothing else uses, and the mapping would then resolve to nothing. A mapped variable follows the project's themes for free. An unmapped one takes the light or the dark column, by how the profile marks the active theme.
+
+Chrome text is written as it should read. Never set `text-transform: uppercase` or `letter-spacing` on a label, a section title or anything else the lab draws, unless the developer asks for it. Section titles are sentence case, in the weight and size that set them apart.
 
 Chrome is what the lab draws: labels, section titles, stages, the header. What a room renders as its subject is not chrome. A room that reproduces a product layout may use the product's own layout classes for it.
 
