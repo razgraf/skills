@@ -4,10 +4,8 @@
   "groupings": [
     {
       "title": "Design engineering",
-      "description": "Skills for designing, tuning and reviewing React UI with an agent.",
-      "skills": [
-        "lab"
-      ]
+      "description": "Skills for designing, tuning and reviewing UI component variations with an agent.",
+      "skills": ["lab"]
     }
   ]
 }
