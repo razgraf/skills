@@ -10,7 +10,7 @@ Read the project before asking anything. Find each of these and note where the a
 - **Workspace layout.** Single package or monorepo (`pnpm-workspace.yaml`, `workspaces`, `turbo.json`, `nx.json`). The workspace root is where `.lab/` and `lab-rooms` go.
 - **React.** Its version, and which `node_modules` holds the copy the components resolve.
 - **Framework.** Next.js, Vite, another one, or none.
-- **Component roots.** The folders that hold the components, and how the product imports them: package names, `tsconfig.json` path aliases or relative paths.
+- **Component roots.** The folders that hold the components, and how the product imports them: package names, `tsconfig.json` path aliases or relative paths. Note two or three small components to offer as the first room.
 - **Styling.** CSS modules, plain CSS, Tailwind and its major version, a CSS-in-JS library, Sass.
 - **PostCSS.** A config file, and which package owns it.
 - **Tokens.** Where the CSS custom properties are defined, and their prefix.
@@ -32,7 +32,8 @@ Ask once, in one message, and offer the recommended answer for each.
 
 1. **Tools.** All four are on by default, and all four are the recommendation. Ask which to skip. List them with one line each from "The tools" below. Mark a tool the project cannot run, such as GuideFrame on React 18, as unavailable and say why.
 2. **Port.** Offer a port that is free right now, and take the developer's own number if they give one. Avoid the defaults the product's own dev server wants, such as 3000 and 5173.
-3. **Skills folder.** Only when the project has neither `.agents/skills` nor `.claude/skills`, or has both. With one of them, use it without asking.
+3. **First room.** Which component the first room shows. Offer two or three you found in the component roots and recommend one. A good first room is small, has a few variants and renders without data or routing, such as a button, a badge or an input. The developer may name any other component.
+4. **Skills folder.** Only when the project has neither `.agents/skills` nor `.claude/skills`, or has both. With one of them, use it without asking.
 
 Anything detection could not settle goes in the same message. Don't ask about what you can read.
 
@@ -81,12 +82,12 @@ Next to every alias, shim and patch, write the failure it fixes in one sentence.
 
 Build one room before calling setup done.
 
-1. Pick a small, self-contained component. A button is the usual one. Ask only when nothing obvious exists.
+1. Use the component the developer chose in step 2. Never pick one yourself.
 2. Write its spec with [add-room.md](add-room.md) and run `/lab <name>`.
 3. When it fails to render, read the console, fix the wiring in `.lab/` and write the fix into the profile's matching section. Repeat until the room renders with no console errors.
 4. Compare the component in the room with the same component in the running product, if the product can be run: same font, same size, same colors. A difference here is missing wiring, not a room problem.
 
-Fix the lab, never the component. If the component cannot render outside the framework, for example a server component that reads a database, pick another one and note the limit under "Decisions".
+Fix the lab, never the component. If the component cannot render outside the framework, for example a server component that reads a database, say why, ask the developer for another one and note the limit under "Decisions".
 
 Setup is done when the proof room renders, its checks pass and the profile explains every non-default line of `vite.config.mts`.
 
