@@ -6,6 +6,7 @@ Keep the app to these files. Each one is small, and none is committed.
 
 ```
 .lab/
+  .gitignore              one line, *, so the folder ignores itself
   index.html              <title>Lab</title>, an empty favicon, the profile's fonts, #root, /main.tsx
   vite.config.mts         root, server, cache, aliases, one React, plugins, styles, public dir
   main.tsx                global styles, tool roots, providers, the registry, the header, the root page
@@ -23,6 +24,8 @@ Keep the app to these files. Each one is small, and none is committed.
   recordings/             the films
   publish/, dist/         a published room (publish-artifact.md)
 ```
+
+`.gitignore` is written first and checked on every run. Without it the whole folder shows up in git as untracked. A project set up before this rule also has `.lab/` in its root `.gitignore`. Leave that line alone.
 
 `index.html` carries `<link rel="icon" href="data:,">`. Without it Chrome logs a 404 for the favicon, and a room is not allowed console errors.
 

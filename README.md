@@ -64,10 +64,10 @@ I'm designing a toast. Give me a room to explore it.
 
 ### How it works
 
-`/lab setup` runs once per project. It reads the project, asks which tools to keep and writes three things:
+`/lab setup` runs once per project. It reads the project, asks which tools to keep, lists what it will change and waits for your yes. Then it writes three things:
 
 - a `lab-rooms` skill in the project's skills folder, with one spec per room and a profile of the project's wiring. Commit it.
-- a `.lab/` folder with a standalone Vite app. It is gitignored, and the specs rebuild it.
+- a `.lab/` folder with a standalone Vite app. It ignores itself with its own `.gitignore`, and the specs rebuild it.
 - a `lab` script and a few devDependencies at the workspace root.
 
 The lab runs its own Vite app and imports your components from source, so a room always shows the current code and the product's build never changes.
@@ -83,7 +83,7 @@ All four are on by default, and setup asks which to skip.
 | [GuideFrame](https://github.com/Dinil-Thilakarathne/guide-frame) | A layout grid, rulers and guides over a room. Needs React 19. | Spacing is checked by measuring only |
 | [stageshow](https://benji.org/stageshow) | A short scene of the component in use, saved as a GIF or MP4 | No showcase and no films |
 
-Stageshow is a separate skill:
+Stageshow is a separate skill, and you install it yourself. The lab never installs a skill for you:
 
 ```bash
 npx skills add benjitaylor/skills --skill stageshow

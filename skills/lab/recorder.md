@@ -6,7 +6,7 @@ The recorder is described here and not shipped. Write `scripts/record.mjs`, the 
 
 ## What it needs
 
-- The stageshow skill, installed and with `npm install` run once inside its folder. Its `playwright-core` drives the browser, so the lab adds no browser dependency of its own.
+- The stageshow skill, installed by the developer, with `npm install` run once inside its folder. If the folder has no `node_modules`, ask before running it. Its `playwright-core` drives the browser, so the lab adds no browser dependency of its own.
 - Google Chrome, or another Chromium given through `CHROME_PATH`.
 - `ffmpeg` on the system path.
 
