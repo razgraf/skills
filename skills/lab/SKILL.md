@@ -14,6 +14,8 @@ Every variant of a component on one page, the real component under live dials, a
 
 ![A lab room: a dial drag on the real component, the Amounts matrix, then the one overflowing case on its own](https://raw.githubusercontent.com/razgraf/skills/main/assets/lab.gif)
 
+A room you can open: [razgraf.com/lab/stream](https://www.razgraf.com/lab/stream).
+
 - **Matrix.** Every size, variant and state at rest, each labelled with its props. Disabled, loading, a label three times too long and the dark theme sit next to each other.
 - **Playground.** Dials wired to the component's own CSS variables and props. Drag the radius from 8 to 12 and the real button changes. "Copy tokens" hands back the CSS.
 - **Freeform rooms.** Old next to new, a half-built screen, a list of cases to retest. Describe the layout and you get it.

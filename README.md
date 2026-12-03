@@ -29,7 +29,7 @@ A design lab for your React components, built by your agent on request.
 
 ![A lab room: a dial drag on the real component, the Amounts matrix, then the one overflowing case on its own](assets/lab.gif)
 
-The same take as a sharper [MP4](assets/lab.mp4).
+Open a room yourself at [razgraf.com/lab/stream](https://www.razgraf.com/lab/stream). It is the room from the GIF, ported into the site as a route, with the dials, Agentation and the grid left on.
 
 Every variant of a component on one page, the real component under live dials, and its edge cases side by side. Ask for a room and the agent builds it from your project's own source. No stories to write, nothing to maintain, nothing that ships.
 
