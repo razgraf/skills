@@ -4,9 +4,10 @@
 
 Agent skills for Claude Code, Cursor, Codex and any agent that supports the [Agent Skills](https://agentskills.io) format.
 
-| Skill                      | What it does                                                                                        |
-| :------------------------- | --------------------------------------------------------------------------------------------------- |
-| [lab](skills/lab/SKILL.md) | Every variant and edge case of a component on one page, with live dials on the real thing. React. |
+| Skill                                                      | What it does                                                                                                                                      |
+| :--------------------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------ |
+| [lab](skills/lab/SKILL.md)                                 | Every variant and edge case of a component on one page, with live dials on the real thing. React.                                                 |
+| [deal&#8209;check&#8209;ro](skills/deal-check-ro/SKILL.md) | Paste a product link from a Romanian store (eMAG, Altex, PC Garage…) and get historical lows, a price history chart and current prices per store. |
 
 ## Install
 
@@ -76,12 +77,12 @@ The lab runs its own Vite app and imports your components from source, so a room
 
 All four are on by default, and setup asks which to skip.
 
-| Tool | What it adds | Without it |
-| :-- | :-- | :-- |
-| [DialKit](https://github.com/joshpuckett/dialkit) | The playground's dial panel | No playground. The matrix stays. |
-| [Agentation](https://agentation.com) | Click an element, write a note, hand the agent its selector | You describe changes in chat |
+| Tool                                                             | What it adds                                                  | Without it                           |
+| :--------------------------------------------------------------- | :------------------------------------------------------------ | :----------------------------------- |
+| [DialKit](https://github.com/joshpuckett/dialkit)                | The playground's dial panel                                   | No playground. The matrix stays.     |
+| [Agentation](https://agentation.com)                             | Click an element, write a note, hand the agent its selector   | You describe changes in chat         |
 | [GuideFrame](https://github.com/Dinil-Thilakarathne/guide-frame) | A layout grid, rulers and guides over a room. Needs React 19. | Spacing is checked by measuring only |
-| [stageshow](https://benji.org/stageshow) | A short scene of the component in use, saved as a GIF or MP4 | No showcase and no films |
+| [stageshow](https://benji.org/stageshow)                         | A short scene of the component in use, saved as a GIF or MP4  | No showcase and no films             |
 
 Stageshow is a separate skill, and you install it yourself. The lab never installs a skill for you:
 
@@ -95,21 +96,22 @@ npx skills add benjitaylor/skills --skill stageshow
 - Films need Google Chrome and `ffmpeg`.
 - Publishing a room as an artifact works in Claude only. Other agents get a static build of the room.
 
-## Repository layout
+## deal-check-ro
+
+Paste a product link from a Romanian store (eMAG, Altex, PC Garage…) and get historical lows, a price history chart and current prices per store.
+
+> [!IMPORTANT]
+> This skill is for **personal, non-commercial use only** and will not be unable to provide reliable results every time due to known rate limiting / ToS of online retailers.
+
+### Try saying
 
 ```
-skills/<name>/SKILL.md        one folder per skill (name must match the folder)
-skills/<name>/                docs the skill loads on demand, beside SKILL.md or under references/
-skills.sh.json                groups skills on skills.sh
-.claude-plugin/marketplace.json  Claude Code plugin marketplace
-assets/                       README banner, social preview image and the lab demo
+E bun prețul? https://altex.ro/.. — sortează după magazine populare
 ```
 
-## Adding a skill
+### Personal use and fair use
 
-1. Create `skills/<name>/SKILL.md` with `name` and `description` frontmatter.
-2. Add it to the table above, to `skills.sh.json` and to `.claude-plugin/marketplace.json`.
-3. Test locally: `npx skills add ./ --list`, then `npx skills add ./ --skill <name>`.
+The skill is built to be a polite client: it follows robots.txt, never gets around challenge pages or captchas, keeps requests to the pages one product needs, and doesn't fetch amazon.de (whose robots.txt opts out of AI agents).
 
 ## License
 

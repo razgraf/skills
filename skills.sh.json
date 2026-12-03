@@ -6,6 +6,11 @@
       "title": "Design engineering",
       "description": "Skills for designing, tuning and reviewing UI component variations with an agent.",
       "skills": ["lab"]
+    },
+    {
+      "title": "Shopping",
+      "description": "Price checks and deal hunting for Romanian online stores.",
+      "skills": ["deal-check-ro"]
     }
   ]
 }
