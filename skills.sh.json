@@ -3,9 +3,18 @@
   "notGrouped": "bottom",
   "groupings": [
     {
+      "title": "Frontend",
+      "description": "Tools for building and reviewing React UI with an agent.",
+      "skills": [
+        "lab"
+      ]
+    },
+    {
       "title": "Shopping (RO)",
       "description": "Price checks and deal hunting for Romanian online stores.",
-      "skills": ["deal-check-ro"]
+      "skills": [
+        "deal-check-ro"
+      ]
     }
   ]
 }
