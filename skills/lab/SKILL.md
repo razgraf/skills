@@ -5,7 +5,7 @@ license: MIT
 compatibility: React 18 or newer and Node 20.19 or newer. DialKit, Agentation, GuideFrame and the stageshow skill are optional. Films also need Google Chrome and ffmpeg. Publishing as an artifact is Claude-only.
 metadata:
   author: razgraf
-  version: "1.0.0"
+  version: "1.1.0"
 ---
 
 # Lab
