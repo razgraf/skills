@@ -12,6 +12,8 @@ metadata:
 
 Every variant of a component on one page, the real component under live dials, and its edge cases side by side. Ask for a room and the agent builds it from your project's own source. No stories to write, nothing to maintain, nothing that ships.
 
+![A lab room: a dial drag on the real component, the Amounts matrix, then the one overflowing case on its own](https://raw.githubusercontent.com/razgraf/skills/main/assets/lab.gif)
+
 - **Matrix.** Every size, variant and state at rest, each labelled with its props. Disabled, loading, a label three times too long and the dark theme sit next to each other.
 - **Playground.** Dials wired to the component's own CSS variables and props. Drag the radius from 8 to 12 and the real button changes. "Copy tokens" hands back the CSS.
 - **Freeform rooms.** Old next to new, a half-built screen, a list of cases to retest. Describe the layout and you get it.

@@ -27,6 +27,10 @@ Claude Code plugin marketplace:
 
 A design lab for your React components, built by your agent on request.
 
+![A lab room: a dial drag on the real component, the Amounts matrix, then the one overflowing case on its own](assets/lab.gif)
+
+The same take as a sharper [MP4](assets/lab.mp4).
+
 Every variant of a component on one page, the real component under live dials, and its edge cases side by side. Ask for a room and the agent builds it from your project's own source. No stories to write, nothing to maintain, nothing that ships.
 
 ### What you get
@@ -98,7 +102,7 @@ skills/<name>/SKILL.md        one folder per skill (name must match the folder)
 skills/<name>/                docs the skill loads on demand, beside SKILL.md or under references/
 skills.sh.json                groups skills on skills.sh
 .claude-plugin/marketplace.json  Claude Code plugin marketplace
-assets/                       README banner and social preview image
+assets/                       README banner, social preview image and the lab demo
 ```
 
 ## Adding a skill
