@@ -3,8 +3,8 @@
   "notGrouped": "bottom",
   "groupings": [
     {
-      "title": "Frontend",
-      "description": "Tools for building and reviewing React UI with an agent.",
+      "title": "Design engineering",
+      "description": "Skills for designing, tuning and reviewing React UI with an agent.",
       "skills": [
         "lab"
       ]

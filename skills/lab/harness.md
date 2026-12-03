@@ -32,7 +32,7 @@ Keep the app to these files. Each one is small, and none is committed.
 - `cacheDir` is `node_modules/.vite-lab` at the workspace root. A host that is itself a Vite app otherwise shares `node_modules/.vite` with the lab, and each server's start throws away the other's pre-bundled dependencies.
 - `optimizeDeps.entries` is `index.html` alone. Vite otherwise scans every HTML file under its root, finds `publish/<room>.html`, fails to resolve its `app.js` and skips dependency pre-bundling for the whole lab.
 - Use `@vitejs/plugin-react`. It compiles JSX with the automatic runtime whatever the nearest `tsconfig.json` says. Vite applies the tsconfig closest to each source file, and Next.js 15 and older, like many shared packages, set `jsx` to `preserve` there. Without the plugin that reaches the browser as raw JSX and the page is blank.
-- The lab never reads the host's framework config (`next.config.*`, `vite.config.*`, `remix.config.*`). It takes single facts from the profile instead.
+- The lab never reads the host's framework config (`next.config.*`, `vite.config.*`). It takes single facts from the profile instead.
 - The publish config spreads this one (`publish-artifact.md`), so the default export must be spreadable. `defineConfig` with an object is fine. A function is not.
 
 The profile must answer each of these before a room can render:

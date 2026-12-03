@@ -10,7 +10,7 @@
   "plugins": [
     {
       "name": "lab",
-      "description": "A throwaway lab app for a React project, one room per component: every variant, live dials on the real component, notes for the agent and a short showcase film.",
+      "description": "A design lab for React components: every variant and edge case on one page, live dials on the real component, notes for the agent and a showcase film.",
       "source": "./",
       "strict": false,
       "skills": [

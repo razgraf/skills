@@ -1,6 +1,6 @@
 ---
 name: lab
-description: Build a throwaway lab app for a React project, one room per component or experiment, where a developer sees every variant, tunes the real component live with dials, annotates the page for the agent and films a short showcase. The lab is a standalone Vite app generated in a gitignored .lab/ folder, so it works whatever the host uses (Next.js, Remix, Vite, a monorepo). Use when someone types /lab, asks to see, review, compare or tune a component ("show me the button", "/lab button"), wants a playground or a variant matrix, has just changed a component's CSS, tokens or props, or wants a scratch page to try a UI idea in isolation.
+description: Give a React project a design lab, one page per component that shows every variant and state at once, with live dials on the real component and its edge cases side by side. Use it to design a new component, review or compare variants, hunt edge cases (long labels, loading, empty, dark theme), tune spacing, radius and motion, or try a UI idea in isolation. The lab is a standalone Vite app generated in a gitignored .lab/ folder, so it never touches the product. Use when someone types /lab, says "show me the button", "all the variants", "a playground for", "compare the old and the new", "what does it look like when", or has just changed a component's CSS, tokens or props.
 license: MIT
 compatibility: React 18 or newer and Node 20.19 or newer. DialKit, Agentation, GuideFrame and the stageshow skill are optional. Films also need Google Chrome and ffmpeg. Publishing as an artifact is Claude-only.
 metadata:
@@ -10,7 +10,16 @@ metadata:
 
 # Lab
 
-A lab is a small app that renders a project's real components outside the product. Each page is a **room**. A room shows one subject, usually a component, so a developer can look at every variant, tune it and hand notes back to the agent. Nothing in the lab ships.
+Every variant of a component on one page, the real component under live dials, and its edge cases side by side. Ask for a room and the agent builds it from your project's own source. No stories to write, nothing to maintain, nothing that ships.
+
+- **Matrix.** Every size, variant and state at rest, each labelled with its props. Disabled, loading, a label three times too long and the dark theme sit next to each other.
+- **Playground.** Dials wired to the component's own CSS variables and props. Drag the radius from 8 to 12 and the real button changes. "Copy tokens" hands back the CSS.
+- **Freeform rooms.** Old next to new, a half-built screen, a list of cases to retest. Describe the layout and you get it.
+- **Tools and skills it builds on.** Refine values with Josh Puckett's DialKit, leave notes on the page with Benji Taylor's Agentation, measure against a grid with Dinil Thilakarathne's GuideFrame and film a showcase with Benji Taylor's stageshow. All four are optional.
+
+## How it works
+
+A lab is a small app that renders a project's real components outside the product. Each page is a **room**. A room shows one subject, usually a component, so a developer can look at every variant, tune it and hand notes back to the agent.
 
 This skill carries no code. It describes what to build, and you write the files. Reuse `.lab/` when it is already there and still matches the docs. Otherwise write it fresh.
 

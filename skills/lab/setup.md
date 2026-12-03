@@ -9,7 +9,7 @@ Read the project before asking anything. Find each of these and note where the a
 - **Package manager.** The lockfile, then the `packageManager` field.
 - **Workspace layout.** Single package or monorepo (`pnpm-workspace.yaml`, `workspaces`, `turbo.json`, `nx.json`). The workspace root is where `.lab/` and `lab-rooms` go.
 - **React.** Its version, and which `node_modules` holds the copy the components resolve.
-- **Framework.** Next.js, Remix, React Router, Vite, Astro, or none.
+- **Framework.** Next.js, Vite, another one, or none.
 - **Component roots.** The folders that hold the components, and how the product imports them: package names, `tsconfig.json` path aliases or relative paths.
 - **Styling.** CSS modules, plain CSS, Tailwind and its major version, a CSS-in-JS library, Sass.
 - **PostCSS.** A config file, and which package owns it.

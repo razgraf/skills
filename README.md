@@ -4,9 +4,9 @@
 
 Agent skills for Claude Code, Cursor, Codex and any agent that supports the [Agent Skills](https://agentskills.io) format.
 
-| Skill                      | What it does                                                                                                                                              |
-| :------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [lab](skills/lab/SKILL.md) | A throwaway lab app for a React project, one room per component: every variant, live dials on the real component, notes for the agent and a short film. |
+| Skill                      | What it does                                                                                        |
+| :------------------------- | --------------------------------------------------------------------------------------------------- |
+| [lab](skills/lab/SKILL.md) | Every variant and edge case of a component on one page, with live dials on the real thing. React. |
 
 ## Install
 
@@ -23,23 +23,20 @@ Claude Code plugin marketplace:
 /plugin install lab@razgraf-skills
 ```
 
-### What lab adds to a project
+## lab
 
-`/lab setup` runs once per project. It reads the project, asks which tools to keep and writes three things:
+A design lab for your React components, built by your agent on request.
 
-- a `lab-rooms` skill in the project's skills folder, with one spec per room and a profile of the project's wiring. Commit it.
-- a `.lab/` folder with a standalone Vite app. It is gitignored, and the specs rebuild it.
-- a `lab` script and a few devDependencies at the workspace root.
+Every variant of a component on one page, the real component under live dials, and its edge cases side by side. Ask for a room and the agent builds it from your project's own source. No stories to write, nothing to maintain, nothing that ships.
 
-The lab works with any React 18+ host (Next.js, Remix, Vite, a monorepo), because it runs its own Vite app and imports the project's components from source. Four tools are optional and on by default: [DialKit](https://github.com/joshpuckett/dialkit) for live dials, [Agentation](https://agentation.com) for in-page notes, [GuideFrame](https://github.com/Dinil-Thilakarathne/guide-frame) for a grid and rulers (React 19) and the [stageshow](https://benji.org/stageshow) skill for showcase scenes and films. Stageshow is a separate skill:
+### What you get
 
-```bash
-npx skills add benjitaylor/skills --skill stageshow
-```
+- **Matrix.** Every size, variant and state at rest, each labelled with its props. Disabled, loading, a label three times too long and the dark theme sit next to each other.
+- **Playground.** Dials wired to the component's own CSS variables and props. Drag the radius from 8 to 12 and the real button changes. "Copy tokens" hands back the CSS.
+- **Freeform rooms.** Old next to new, a half-built screen, a list of cases to retest. Describe the layout and you get it.
+- **Tools and skills it builds on.** Refine values with Josh Puckett's [DialKit](https://github.com/joshpuckett/dialkit), leave notes on the page with Benji Taylor's [Agentation](https://agentation.com), measure against a grid with Dinil Thilakarathne's [GuideFrame](https://github.com/Dinil-Thilakarathne/guide-frame) and film a showcase with Benji Taylor's [stageshow](https://benji.org/stageshow). All four are optional.
 
-Films also need Google Chrome and `ffmpeg`. Publishing a room as an artifact works in Claude only. Other agents get a static build of the room.
-
-## Usage
+### Try saying
 
 ```
 /lab setup
@@ -50,8 +47,49 @@ Films also need Google Chrome and `ffmpeg`. Publishing a room as an artifact wor
 ```
 
 ```
-I want a room that shows the old and the new empty state side by side. No dials.
+Show me every state of the date picker, including the ugly ones.
 ```
+
+```
+Put the old and the new pricing card side by side.
+```
+
+```
+I'm designing a toast. Give me a room to explore it.
+```
+
+### How it works
+
+`/lab setup` runs once per project. It reads the project, asks which tools to keep and writes three things:
+
+- a `lab-rooms` skill in the project's skills folder, with one spec per room and a profile of the project's wiring. Commit it.
+- a `.lab/` folder with a standalone Vite app. It is gitignored, and the specs rebuild it.
+- a `lab` script and a few devDependencies at the workspace root.
+
+The lab runs its own Vite app and imports your components from source, so a room always shows the current code and the product's build never changes.
+
+### Optional tools
+
+All four are on by default, and setup asks which to skip.
+
+| Tool | What it adds | Without it |
+| :-- | :-- | :-- |
+| [DialKit](https://github.com/joshpuckett/dialkit) | The playground's dial panel | No playground. The matrix stays. |
+| [Agentation](https://agentation.com) | Click an element, write a note, hand the agent its selector | You describe changes in chat |
+| [GuideFrame](https://github.com/Dinil-Thilakarathne/guide-frame) | A layout grid, rulers and guides over a room. Needs React 19. | Spacing is checked by measuring only |
+| [stageshow](https://benji.org/stageshow) | A short scene of the component in use, saved as a GIF or MP4 | No showcase and no films |
+
+Stageshow is a separate skill:
+
+```bash
+npx skills add benjitaylor/skills --skill stageshow
+```
+
+### Requirements
+
+- React 18 or newer and Node 20.19 or newer.
+- Films need Google Chrome and `ffmpeg`.
+- Publishing a room as an artifact works in Claude only. Other agents get a static build of the room.
 
 ## Repository layout
 
