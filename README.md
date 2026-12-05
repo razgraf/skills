@@ -36,10 +36,39 @@ Every variant of a component on one page, the real component under live dials, a
 
 ### What you get
 
-- **Matrix.** Every size, variant and state at rest, each labelled with its props. Disabled, loading, a label three times too long and the dark theme sit next to each other.
-- **Playground.** Dials wired to the component's own CSS variables and props. Drag the radius from 8 to 12 and the real button changes. "Copy tokens" hands back the CSS.
-- **Freeform rooms.** Old next to new, a half-built screen, a list of cases to retest. Describe the layout and you get it.
-- **Tools and skills it builds on.** Refine values with Josh Puckett's [DialKit](https://github.com/joshpuckett/dialkit), leave notes on the page with Benji Taylor's [Agentation](https://agentation.com), measure against a grid with Dinil Thilakarathne's [GuideFrame](https://github.com/Dinil-Thilakarathne/guide-frame) and film a showcase with Benji Taylor's [stageshow](https://benji.org/stageshow). All four are optional.
+#### Playground
+
+The real component next to its dials, with a diagram of its states underneath. The dials are wired to the component's own CSS variables and props, and "Copy tokens" hands back the CSS. Click a state or an event in the diagram and the component moves there, so you can watch the transition between two states and not only each one at rest.
+
+![The playground: two stream cards, the state diagram with streaming-debt current, and the dial panel](assets/lab-playground.webp)
+
+#### Matrix
+
+Every size, variant and state at rest, each labelled with its props. They sit side by side, so a difference between two states shows without clicking through them.
+
+![The matrix: six Flow statuses in a grid, each labelled with its status prop](assets/lab-matrix.webp)
+
+#### Edge cases
+
+The values a design file never draws: zero, a number far too long, a label that does not fit. The amount in the top right overflows its card, and the room is where that got caught.
+
+![Edge cases: amounts from zero to ten digits, and labels three times too long](assets/lab-edge-cases.webp)
+
+#### Showcase
+
+A short stageshow scene of the component in use, inside a believable product screen with a drawn cursor. Download it as a GIF or an MP4 and drop it in a pull request.
+
+![The showcase: a stream page where a cursor presses Resume, with Download GIF and Download MP4 under it](assets/lab-showcase.webp)
+
+#### Tools
+
+Josh Puckett's [DialKit](https://github.com/joshpuckett/dialkit) is the dial panel. With Benji Taylor's [Agentation](https://agentation.com) you click an element and write a note, and the agent gets the component it belongs to. Dinil Thilakarathne's [GuideFrame](https://github.com/Dinil-Thilakarathne/guide-frame) lays rulers and a grid over the room. Benji Taylor's [stageshow](https://benji.org/stageshow) plays the showcase. All four are optional.
+
+![The tools: rulers along the edges, an Agentation note on the Flow card, and the dial panel](assets/lab-tools.webp)
+
+#### Freeform rooms
+
+Old next to new, a half-built screen, a list of cases to retest. Describe the layout and you get it.
 
 ### Try saying
 
@@ -57,6 +86,10 @@ Show me every state of the date picker, including the ugly ones.
 
 ```
 Put the old and the new pricing card side by side.
+```
+
+```
+Walk me through the upload card's states: start, in progress, done, failed.
 ```
 
 ```
@@ -95,6 +128,10 @@ npx skills add benjitaylor/skills --skill stageshow
 - React 18 or newer and Node 20.19 or newer.
 - Films need Google Chrome and `ffmpeg`.
 - Publishing a room as an artifact works in Claude only. Other agents get a static build of the room.
+
+### Credits
+
+The state machine rules build on the wording of the [state-machine skill](https://github.com/Owl-Listener/designer-skills/blob/main/interaction-design/skills/state-machine/SKILL.md) in [Owl-Listener/designer-skills](https://github.com/Owl-Listener/designer-skills). Thank you, Owl-Listener.
 
 ## deal-check-ro
 
