@@ -133,7 +133,7 @@ npx skills add benjitaylor/skills --skill stageshow
 
 ### Credits
 
-The state machine rules build on the wording of the [state-machine skill](https://github.com/Owl-Listener/designer-skills/blob/main/interaction-design/skills/state-machine/SKILL.md) in [Owl-Listener/designer-skills](https://github.com/Owl-Listener/designer-skills). Thank you, Owl-Listener.
+Apart from the people who crafted the tools bundled with this skill, thanks to [Owl-Listener](https://github.com/Owl-Listener/designer-skills/blob/main/interaction-design/skills/state-machine/SKILL.md) for the state machine wording.
 
 <a id="deal-check-ro"></a>
 
