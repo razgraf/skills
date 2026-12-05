@@ -4,10 +4,10 @@
 
 Agent skills for Claude Code, Cursor, Codex and any agent that supports the [Agent Skills](https://agentskills.io) format.
 
-| Skill                                                      | What it does                                                                                                                                      |
-| :--------------------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------ |
-| [lab](skills/lab/SKILL.md)                                 | Every variant and edge case of a component on one page, with live dials on the real thing. React.                                                 |
-| [deal&#8209;check&#8209;ro](skills/deal-check-ro/SKILL.md) | Paste a product link from a Romanian store (eMAG, Altex, PC Garage…) and get historical lows, a price history chart and current prices per store. |
+| Skill                                                          | What it does                                                                                                                                                                             |
+| :------------------------------------------------------------- | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [lab](skills/lab/SKILL.md) ⚛️                                   | Every variant and edge case of a component on one page, with live dials on the real thing. React. [Read&nbsp;more&nbsp;↓](#lab)                                                          |
+| [deal&#8209;check&#8209;ro](skills/deal-check-ro/SKILL.md) 🛍️ | Paste a product link from a Romanian store (eMAG, Altex, PC Garage…) and get historical lows, a price history chart and current prices per store. [Read&nbsp;more&nbsp;↓](#deal-check-ro) |
 
 ## Install
 
@@ -24,7 +24,9 @@ Claude Code plugin marketplace:
 /plugin install lab@razgraf-skills
 ```
 
-## lab
+<a id="lab"></a>
+
+## 1. lab ⚛️
 
 A design lab for your React components, built by your agent on request.
 
@@ -40,31 +42,31 @@ Every variant of a component on one page, the real component under live dials, a
 
 The real component next to its dials, with a diagram of its states underneath. The dials are wired to the component's own CSS variables and props, and "Copy tokens" hands back the CSS. Click a state or an event in the diagram and the component moves there, so you can watch the transition between two states and not only each one at rest.
 
-![The playground: two stream cards, the state diagram with streaming-debt current, and the dial panel](assets/lab-playground.webp)
+<img src="assets/lab-playground.webp" alt="The playground: two stream cards, the state diagram with streaming-debt current, and the dial panel" width="560" />
 
 #### Matrix
 
 Every size, variant and state at rest, each labelled with its props. They sit side by side, so a difference between two states shows without clicking through them.
 
-![The matrix: six Flow statuses in a grid, each labelled with its status prop](assets/lab-matrix.webp)
+<img src="assets/lab-matrix.webp" alt="The matrix: six Flow statuses in a grid, each labelled with its status prop" width="440" />
 
 #### Edge cases
 
-The values a design file never draws: zero, a number far too long, a label that does not fit. The amount in the top right overflows its card, and the room is where that got caught.
+The values a design file never draws: zero, the largest number that fits, a number far too long. The amount in the top right overflows its card, and the room is where that got caught.
 
-![Edge cases: amounts from zero to ten digits, and labels three times too long](assets/lab-edge-cases.webp)
+<img src="assets/lab-edge-cases.webp" alt="Edge cases: amounts from zero to ten digits, where the longest overflows its card" width="440" />
 
 #### Showcase
 
 A short stageshow scene of the component in use, inside a believable product screen with a drawn cursor. Download it as a GIF or an MP4 and drop it in a pull request.
 
-![The showcase: a stream page where a cursor presses Resume, with Download GIF and Download MP4 under it](assets/lab-showcase.webp)
+<img src="assets/lab-showcase.webp" alt="The showcase: a stream page where a cursor presses Resume, with Download GIF and Download MP4 under it" width="560" />
 
 #### Tools
 
 Josh Puckett's [DialKit](https://github.com/joshpuckett/dialkit) is the dial panel. With Benji Taylor's [Agentation](https://agentation.com) you click an element and write a note, and the agent gets the component it belongs to. Dinil Thilakarathne's [GuideFrame](https://github.com/Dinil-Thilakarathne/guide-frame) lays rulers and a grid over the room. Benji Taylor's [stageshow](https://benji.org/stageshow) plays the showcase. All four are optional.
 
-![The tools: rulers along the edges, an Agentation note on the Flow card, and the dial panel](assets/lab-tools.webp)
+<img src="assets/lab-tools.webp" alt="The tools: rulers along the edges, an Agentation note on the Flow card, and the dial panel" width="560" />
 
 #### Freeform rooms
 
@@ -133,7 +135,9 @@ npx skills add benjitaylor/skills --skill stageshow
 
 The state machine rules build on the wording of the [state-machine skill](https://github.com/Owl-Listener/designer-skills/blob/main/interaction-design/skills/state-machine/SKILL.md) in [Owl-Listener/designer-skills](https://github.com/Owl-Listener/designer-skills). Thank you, Owl-Listener.
 
-## deal-check-ro
+<a id="deal-check-ro"></a>
+
+## 2. deal-check-ro 🛍️
 
 Paste a product link from a Romanian store (eMAG, Altex, PC Garage…) and get historical lows, a price history chart and current prices per store.
 
