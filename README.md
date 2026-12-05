@@ -6,8 +6,8 @@ Agent skills for Claude Code, Cursor, Codex and any agent that supports the [Age
 
 | Skill                                                          | What it does                                                                                                                                                                             |
 | :------------------------------------------------------------- | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [lab](skills/lab/SKILL.md) ⚛️                                   | Every variant and edge case of a component on one page, with live dials on the real thing. React. [Read&nbsp;more&nbsp;↓](#lab)                                                          |
-| [deal&#8209;check&#8209;ro](skills/deal-check-ro/SKILL.md) 🛍️ | Paste a product link from a Romanian store (eMAG, Altex, PC Garage…) and get historical lows, a price history chart and current prices per store. [Read&nbsp;more&nbsp;↓](#deal-check-ro) |
+| [lab](skills/lab/SKILL.md)&nbsp;⚛️                                   | Every variant and edge case of a component on one page, with live dials on the real thing. React. [Read&nbsp;more&nbsp;↓](#lab)                                                          |
+| [deal&#8209;check&#8209;ro](skills/deal-check-ro/SKILL.md)&nbsp;🛍️ | Paste a product link from a Romanian store (eMAG, Altex, PC Garage…) and get historical lows, a price history chart and current prices per store. [Read&nbsp;more&nbsp;↓](#deal-check-ro) |
 
 ## Install
 
