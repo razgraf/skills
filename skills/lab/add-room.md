@@ -5,7 +5,7 @@ How to write a room spec, `lab-rooms/rooms/<name>.md`. A spec is precise enough 
 ## Steps
 
 1. Pick the kind (below). Never ask the developer for it.
-2. For a `component` room, read the component's source, its types and its design frame if the project has one. List every closed-set prop, every boolean, every slot and every CSS custom property its styles read.
+2. For a `component` room, read the component's source, its types and its design frame if the project has one. List every closed-set prop, every boolean, every slot and every CSS custom property its styles read. Note whether it moves through states (`state-machine.md`, "When a room has one").
 3. Write `rooms/<name>.md` with the frontmatter and the sections for its kind, in the order given here.
 4. Add the room's line to the index in `lab-rooms/SKILL.md`.
 5. Run `/lab <name>` once before handing over, so the spec is proven to build.
@@ -41,12 +41,24 @@ A comparison imports both implementations from the project's source. If one of t
 ## Sections, component
 
 - **Opening paragraph.** The files the room writes under `.lab/rooms/`, the import the subject comes from, and the design source when there is one (a Figma node id, a screenshot in the repo).
-- **Playground.** One DialKit panel in folders. **Props** has a select per closed set, typed by the component's own unions, a toggle per boolean and a text field per piece of content. **Slots** covers what goes in each slot. **Tokens** has a slider per length custom property the component's own CSS reads, defaulting to its measured px value, and the motion durations and easings. Color tokens get a control only when the developer asks. The theme toggle checks them. A styling framework's shared theme variables (a global spacing unit, a type scale) are not the component's. Name them as not tuned. **Actions** has "Copy tokens". Name what the playground cannot tune, and why.
+- **Machine.** Only for a subject with states: the two tables from [state-machine.md](state-machine.md). The playground then carries the diagram under its stages.
+- **Playground.** One DialKit panel in folders, kept short. "Which dials" below says what goes in. **Props** holds selects for closed sets, typed by the component's own unions, toggles for booleans and text fields for content. **Slots** covers what goes in a slot. **Tokens** holds sliders for the length custom properties the component's own CSS reads, each defaulting to its measured px value, and the motion durations and easings. Color tokens get a control only when the developer asks. The theme toggle checks them. A styling framework's shared theme variables (a global spacing unit, a type scale) are not the component's. Name them as not tuned. **Actions** has "Copy tokens". Under "Not dialled", list every prop and token left out of the panel. Name what the playground cannot tune, and why.
 - **Matrix.** Numbered groups, one per axis. Cross two axes only where the design crosses them. Typical groups: sizes by shapes, colors, content or slot variants, states (disabled, loading, invalid), every element the component can render as, and one real usage from the product.
 - **Showcase.** A short stageshow scene that closes the room: the component's best three or four combinations in a believable product screen, with the real component inside the stage. Only when the profile has stageshow on. Follow `recorder.md` for the Download buttons and the beats.
 - **Checks.** Numbers to measure in the page, against the design's values when there is a design. Then the behaviour that only shows live: hover with a pointer, press, focus ring, reduced motion. To move a dial from a browser tool, focus its slider and press the arrow keys.
 
-Without DialKit the room has no playground. Without stageshow it has no showcase, unless the profile carries the project's own showcase rules. The matrix and the checks never depend on a tool.
+Without DialKit the room has no playground, unless it has a state machine. Then the playground is the stages and the diagram. Without stageshow it has no showcase, unless the profile carries the project's own showcase rules. The matrix and the checks never depend on a tool.
+
+## Which dials
+
+A panel with thirty controls gets scrolled past. Open with the few that matter and offer the rest.
+
+- **Budget.** Eight dials or fewer across all folders, not counting "Copy tokens". An animation gets three or four: its duration, its easing or spring, and the distance or scale it moves by.
+- **What goes in first.** What the developer named or just changed. Then what changes the subject most: its main variant and size, and the tokens the design is still settling, such as radius, padding and gap. Content gets a text field only when its length is the point of the room.
+- **What stays out.** A boolean or a closed set the matrix already shows in full. A token nobody is deciding. A prop the state machine sets.
+- **Write down the rest.** "Not dialled" in the spec lists what was left out, so a rebuild does not add it back and the developer can pick from it.
+- **Ask at the end.** When you hand the room over, name two or three of the dials you left out and ask whether to add them. One line, not a questionnaire.
+- **The developer's word wins.** "Dial everything", or a list of their own, replaces the budget. Record it in the spec.
 
 ## Sections, freeform
 
@@ -62,7 +74,7 @@ Apply these unless the developer or the profile says otherwise.
 
 - The lab is generated code. Specs describe it and never ship it.
 - A dial sets a custom property the component reads. With no custom property it sets a prop. With neither, the value is reported as hard-coded, and the spec's Playground section says so by name.
-- Section order for a `component` room is playground, matrix, showcase. The panel and its subject share the first screen.
+- Section order for a `component` room is playground, matrix, showcase. The panel and its subject share the first screen. A state diagram belongs to the playground and sits under its stages.
 - Use the width. A matrix group with many short rows goes in two columns, each label above its row. A group of one-off cells goes in a grid of labelled cells. One label column beside a single stack of rows wastes the page.
 - The playground shows its subject once per ground the profile lists, side by side, so a contrast problem shows on every ground at once.
 - A value that lives in JavaScript, such as a spring or a keyframe array, is not a custom property. If the component takes it as a prop, dial the prop. If not, give the playground a `replay` toggle that keeps the animation playing, and tune by editing the source while the page hot-reloads.

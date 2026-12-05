@@ -13,6 +13,7 @@ Keep the app to these files. Each one is small, and none is committed.
   lab.css                 a lab-owned stylesheet, only when the CSS pipeline needs one
   parts/lab.tsx           the chrome every room repeats
   parts/showcase-download.tsx   the Download buttons under a showcase (recorder.md)
+  parts/machine.tsx       the state diagram, only when a room has a state machine (state-machine.md)
   parts/guides.tsx        the grid launcher and overlay, only with GuideFrame on (setup.md)
   rooms/<name>.tsx        one per room, default export
   rooms/<name>.*          the room's companions: .showcase.tsx, .showcase.css, .css, .data.ts
@@ -101,7 +102,7 @@ In order:
 
 One `ROOMS` map, keyed by room name. Each entry carries `emoji`, `description` and a `lazy(() => import("./rooms/<name>"))` component. The three strings repeat the spec's frontmatter. Keep the entries in the order of the room index.
 
-The room comes from the `room` query parameter and renders inside `<Suspense fallback={null}>`. A missing or unknown `room` renders the root page. A new room gets its entry here and nowhere else.
+The room comes from the `room` query parameter and renders inside `<Suspense fallback={null}>`. Two more parameters carry what the developer was looking at: `theme` ("Themes") and `state`, the current state of a room with a state machine (`state-machine.md`). A missing or unknown `room` renders the root page. A new room gets its entry here and nowhere else.
 
 ### Root page
 

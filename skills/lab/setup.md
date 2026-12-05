@@ -106,7 +106,8 @@ A package's docs are reference for wiring that package, nothing more. If one con
 Live control panels, at https://github.com/joshpuckett/dialkit. The package is `dialkit`, with `motion` as a peer.
 
 - **Mount.** Import `dialkit/styles.css` in `main.tsx` and render one `<DialRoot position="top-right" />` after the room. A room declares its panel with `useDialKit`. The panel needs space of its own (`harness.md`, "The dial panel's room").
-- **Without it.** `component` rooms have no playground and no "Copy tokens". The matrix, the showcase and the checks stay. Tuning goes back to editing source and reloading.
+- **How many dials.** A room opens with eight or fewer (`add-room.md`, "Which dials").
+- **Without it.** `component` rooms have no playground and no "Copy tokens". The matrix, the showcase and the checks stay. A room with a state machine keeps its stages and its diagram. Tuning goes back to editing source and reloading.
 
 ### Agentation
 
