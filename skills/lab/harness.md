@@ -48,7 +48,7 @@ The profile must answer each of these before a room can render:
 - **SVG.** Whether components import `.svg` files as React components, and which plugin does that.
 - **Public dir.** The folder that serves the paths components hand to images (`/logos/x.svg`). `publicDir: false` when there is none.
 - **Shims.** Framework imports that have no meaning outside the framework, each aliased to a file in `shims/`. See "Shims" below.
-- **Env.** What components read from `process.env` or `import.meta.env` at import, and the `define` that stands in for it.
+- **Env.** What components read from `process.env` or `import.meta.env` at import, and the `define` that stands in for it. Take the names from the source. The stand-in is a placeholder, never a real value, and the lab never opens an `.env` file.
 - **Providers.** The context providers a component needs to render at all, mounted in `main.tsx` around every room. `StrictMode` is not a provider. Leave it out.
 
 Each alias and shim fixes one failure someone hit. The profile says which, so nobody deletes it later.

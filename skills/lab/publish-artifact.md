@@ -30,8 +30,9 @@ A published room is a snapshot. It shows the components as built. Build again af
 2. Build with `LAB_ROOM=<room> NODE_ENV=production`, running `vite build --config .lab/vite.publish.config.mts` from the workspace root.
 3. Write `dist/<room>/index.html` as a whole document: `<!doctype html>`, charset and viewport metas, the title, the profile's fonts, `app.css`, `#root` and the module script. Write it after every build, because `emptyOutDir` removes it.
 4. Delete emitted assets the room does not draw. A room with a showcase pulls in the whole stageshow kit, brand images included.
-5. Read the bundle before it leaves the machine. Search `app.js` and `app.css` for URLs, hostnames, environment variable names and anything that looks like a key. Expect what the room draws, the W3C namespace URLs and `react.dev/errors` that React carries, and the font import a tool's stylesheet brings. Anything else is a dependency the room should not have pulled in. Stop and tell the developer.
-6. Check it once. Serve `dist/<room>/` with any static file server on a free port, open it at 1280 and at 400, and confirm no console errors and no sideways scroll. Stop the server after.
+5. Check where the bundle reaches before it leaves the machine. List the URLs and hostnames in `app.js` and `app.css`. Expect what the room draws, the W3C namespace URLs and `react.dev/errors` that React carries, and the font import a tool's stylesheet brings. Anything else is a dependency the room should not have pulled in. Stop and tell the developer.
+6. Check for secrets without reading one. Count the matches for key-shaped strings in the two files with a count-only search such as `grep -c`: a private key header, a `Bearer` value, a long random token after `key`, `secret` or `token`. Never print, quote or copy a match, and never open the bundle to look for one. When a count is not zero, stop, name the file and the pattern, and let the developer look themselves.
+7. Check it once. Serve `dist/<room>/` with any static file server on a free port, open it at 1280 and at 400, and confirm no console errors and no sideways scroll. Stop the server after.
 
 ## Share it without Claude
 
