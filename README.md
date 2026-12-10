@@ -7,6 +7,7 @@ Agent skills for Claude Code, Cursor, Codex and any agent that supports the [Age
 | Skill                                                          | What it does                                                                                                                                                                             |
 | :------------------------------------------------------------- | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | [lab](skills/lab/SKILL.md)&nbsp;⚛️                                   | Every variant and edge case of a component on one page, with live dials on the real thing. React. [Read&nbsp;more&nbsp;↓](#lab)                                                          |
+| [write&#8209;pr&#8209;description](skills/write-pr-description/SKILL.md)&nbsp;📝 | A pull request title and description drafted from your local diff and written for the reviewer. [Read&nbsp;more&nbsp;↓](#write-pr-description) |
 | [deal&#8209;check&#8209;ro](skills/deal-check-ro/SKILL.md)&nbsp;🛍️ | Paste a product link from a Romanian store (eMAG, Altex, PC Garage…) and get historical lows, a price history chart and current prices per store. [Read&nbsp;more&nbsp;↓](#deal-check-ro) |
 
 ## Install
@@ -135,9 +136,56 @@ npx skills add benjitaylor/skills --skill stageshow
 
 Apart from the people who crafted the tools bundled with this skill, thanks to [Owl-Listener](https://github.com/Owl-Listener/designer-skills/blob/main/interaction-design/skills/state-machine/SKILL.md) for the state machine wording.
 
+<a id="write-pr-description"></a>
+
+## 2. write-pr-description 📝
+
+A pull request title and description, drafted from your local diff and written for the reviewer.
+
+<img src="skills/write-pr-description/assets/example.webp" alt="An example pull request on GitHub with a banner of three card states, the goal, decisions, a folder tree, technical details and testing steps" width="560" />
+
+The body opens with why the change exists and gets more detailed as it goes, so a reviewer can stop at any heading and still have a correct picture. The agent never invents the motivation. What the commits and your own words don't say, it asks about.
+
+### What you get
+
+- **Title.** Conventional Commits, sentence case.
+- **Overview.** "In order to X, this PR does Y", then the shape of the change.
+- **Decisions.** What was chosen, what was ruled out and anything the reviewer should weigh in on.
+- **Visual.** A folder tree or a mermaid diagram, only when the PR adds modules or moves boundaries.
+- **Technical details.** Mechanisms, constraints and gotchas the code doesn't make plain.
+- **Testing.** Numbered steps to check the change by hand.
+
+A bug fix gets a Before and After shape. The draft opens as an HTML page with a copy button for the title and one for the markdown body.
+
+### Try saying
+
+```
+/write-pr-description
+```
+
+```
+Write the PR description for this branch, with screenshots.
+```
+
+```
+Draft the PR against develop and sweep the new comments first.
+```
+
+### How it works
+
+- Local git only. It never runs `gh` and never touches the pull request, so you paste the result yourself.
+- On a stacked branch it diffs against the closest ancestor branch, so each PR describes its own layer.
+- Ask for screenshots or a demo and it runs the app, captures images, videos or GIFs to a local folder and leaves a placeholder in the body where each file goes. You drag them in on GitHub.
+- The comment sweep is optional. It reads the comments the diff adds and flags the ones that only restate the code.
+
+### Requirements
+
+- git.
+- Screenshots and demos need a browser tool ([agent-browser](https://agent-browser.dev) works best), and `ffmpeg` for videos and GIFs.
+
 <a id="deal-check-ro"></a>
 
-## 2. deal-check-ro 🛍️
+## 3. deal-check-ro 🛍️
 
 Paste a product link from a Romanian store (eMAG, Altex, PC Garage…) and get historical lows, a price history chart and current prices per store.
 

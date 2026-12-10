@@ -18,6 +18,15 @@
       ]
     },
     {
+      "name": "write-pr-description",
+      "description": "A pull request title and description drafted from the local diff, written for the reviewer and rendered with copy buttons.",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/write-pr-description"
+      ]
+    },
+    {
       "name": "deal-check-ro",
       "description": "Price history, historical lows and current store offers for products sold by Romanian retailers (eMAG, Altex, PC Garage and others).",
       "source": "./",

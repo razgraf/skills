@@ -1,0 +1,96 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PR description</title>
+<style>
+  :where(:root) {
+    color-scheme: light dark;
+    --background: #ffffff; --foreground: #18181b; --card: #ffffff; --border: #e4e4e7;
+    --muted-foreground: #71717a; --secondary: #f4f4f5; --accent: #e4e4e7; --success: #16a34a;
+    --code-background: #f4f4f5; --radius: 8px;
+    --font-sans: ui-sans-serif, system-ui, -apple-system, sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :where(:root) {
+      --background: #09090b; --foreground: #fafafa; --card: #18181b; --border: #27272a;
+      --muted-foreground: #a1a1aa; --secondary: #27272a; --accent: #3f3f46; --success: #22c55e;
+      --code-background: #27272a;
+    }
+  }
+  .box { border: 1px solid var(--border); border-radius: var(--radius); background: var(--card); color: var(--card-foreground, var(--foreground)); overflow: hidden; }
+  .bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 16px; border-bottom: 1px solid var(--border); }
+  .bar b { font: 600 12px var(--font-sans); color: var(--muted-foreground, var(--foreground)); letter-spacing: .02em; text-transform: uppercase; }
+  button { font: 500 13px var(--font-sans); padding: 6px 12px; border-radius: calc(var(--radius) - 2px); border: 1px solid var(--border); background: var(--secondary); color: var(--secondary-foreground, var(--foreground)); cursor: pointer; }
+  button:hover { background: var(--accent); }
+  button.ok { background: var(--success); color: var(--background); border-color: transparent; }
+  .body { padding: 16px 20px 20px; font: 14px/1.6 var(--font-sans); }
+  .body p { margin: 0 0 12px; }
+  .body h3 { font-size: 15px; margin: 20px 0 8px; }
+  .body ul { margin: 0 0 12px; padding-left: 20px; }
+  .body li { margin-bottom: 6px; }
+  code { font: 12.5px var(--font-mono); background: var(--code-background); padding: 1px 5px; border-radius: 4px; }
+  pre { font: 12.5px/1.5 var(--font-mono); background: var(--code-background); padding: 12px 14px; border-radius: calc(var(--radius) - 2px); margin: 0 0 12px; overflow-x: auto; }
+  pre code { background: none; padding: 0; }
+  .title { font: 600 14px var(--font-mono); padding: 12px 16px; word-break: break-word; }
+  .gap { height: 12px; }
+</style>
+</head>
+<body>
+
+<div class="box">
+  <div class="bar"><b>Title</b><button data-copy="title">Copy</button></div>
+  <div class="title" id="title">{{TITLE}}</div>
+</div>
+
+<div class="gap"></div>
+
+<div class="box">
+  <div class="bar"><b>Body</b><button data-copy="md">Copy markdown</button></div>
+  <div class="body">
+{{BODY_HTML}}
+  </div>
+</div>
+
+<script type="text/plain" id="md">{{BODY_MARKDOWN}}
+</script>
+
+<script>
+  function text(key) {
+    if (key === "title") return document.getElementById("title").textContent.trim();
+    return document.getElementById("md").textContent.replace(/^\n/, "").replace(/\n+$/, "\n");
+  }
+  function fallbackCopy(value) {
+    var area = document.createElement("textarea");
+    area.value = value;
+    area.style.position = "fixed";
+    area.style.opacity = "0";
+    document.body.appendChild(area);
+    area.select();
+    var done = false;
+    try { done = document.execCommand("copy"); } catch (error) { done = false; }
+    document.body.removeChild(area);
+    return done;
+  }
+  async function copy(value) {
+    try {
+      await navigator.clipboard.writeText(value);
+      return true;
+    } catch (error) {
+      return fallbackCopy(value);
+    }
+  }
+  document.querySelectorAll("button[data-copy]").forEach(function (button) {
+    var label = button.textContent;
+    button.addEventListener("click", async function () {
+      var ok = await copy(text(button.dataset.copy));
+      button.textContent = ok ? "Copied" : "Copy failed";
+      button.classList.toggle("ok", ok);
+      setTimeout(function () { button.textContent = label; button.classList.remove("ok"); }, 1500);
+    });
+  });
+</script>
+</body>
+</html>
