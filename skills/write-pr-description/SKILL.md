@@ -14,7 +14,7 @@ Drafts a PR title and body from the local diff and intent, then renders them in 
 
 An example body as it reads on GitHub: a banner, the goal, decisions, a folder tree, technical details and testing.
 
-![An example pull request on GitHub with a banner of three card states, the goal, decisions, a folder tree, technical details and testing steps](assets/example.webp)
+![An example pull request on GitHub with a banner of three card states, the goal, decisions, a folder tree, technical details and testing steps](https://raw.githubusercontent.com/razgraf/skills/main/skills/write-pr-description/assets/example.webp)
 
 ## Write for the reviewer (read this first)
 
