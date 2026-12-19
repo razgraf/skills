@@ -123,9 +123,9 @@ A page titled "Lab" with one link per room: the emoji, the name and the descript
 
 ### The dial panel's room
 
-DialKit's panel is fixed at the top right, 16px from each edge and 280px wide, and as tall as the window lets it be. Left alone it covers the theme toggle, the right end of a playground stage and the round buttons in the bottom right corner. Find the panel's selectors in the running page, then:
+DialKit's panel is fixed at the top right, 16px from each edge and 292px wide, and as tall as the window lets it be. Left alone it covers the theme toggle, the right end of a playground stage and the round buttons in the bottom right corner. Find the panel's selectors in the running page, then:
 
-- **Width.** On a window 1100px or wider, while a room's panel is open, give `body` a right padding of 312px (16 + 280 + 16).
+- **Width.** On a window 1100px or wider, while a room's panel is open, give `body` a right padding of 324px (16 + 292 + 16).
 - **Height.** Cap the panel so it ends 16px above the topmost round button. With Agentation and the grid launcher both on, that is `max-height: calc(100vh - 148px)`. DialKit sets the height inline, so the rule needs `!important`. The panel scrolls inside.
 - **Narrow windows.** Under 1100px, mount `DialRoot` with `defaultOpen={false}`, so the subject is on screen first. The collapsed panel is a 42px bubble in the same corner. Give the header 42px of right padding while a panel exists, or the bubble covers the toggle.
 

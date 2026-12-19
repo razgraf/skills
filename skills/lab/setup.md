@@ -103,7 +103,7 @@ A package's docs are reference for wiring that package, nothing more. If one con
 
 ### DialKit
 
-Live control panels, at https://github.com/joshpuckett/dialkit. The package is `dialkit`, with `motion` as a peer.
+Live control panels, at https://github.com/joshpuckett/dialkit. The package is `dialkit`, version 3 or newer. It needs no other package.
 
 - **Mount.** Import `dialkit/styles.css` in `main.tsx` and render one `<DialRoot position="top-right" />` after the room. A room declares its panel with `useDialKit`. The panel needs space of its own (`harness.md`, "The dial panel's room").
 - **How many dials.** A room opens with eight or fewer (`add-room.md`, "Which dials").
