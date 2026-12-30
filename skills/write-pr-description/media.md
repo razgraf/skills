@@ -31,7 +31,7 @@ Then pick the format:
 ## 2. Run the app
 
 1. Reuse a running dev server when the process was started from this workspace. Otherwise start the project's dev command in the background (the `run` skill, or the lab's own command from `lab-rooms/profile.md`) and stop it when done.
-2. If a capture needs something you can't get from the diff or the repo (a login, a feature flag, a role, seed data), ask. Never type real credentials the user didn't give you for this.
+2. If a capture needs something you can't get from the diff or the repo (a feature flag, a role, seed data), ask. If it needs a login, never ask for or type a credential. Open the browser headed and let the author sign in themselves, then continue in that session. If they'd rather not, skip that capture and keep its placeholder.
 3. Use the `agent-browser` skill. Fall back to the session's browser tool only if agent-browser isn't installed.
 
 ## 3. Capture

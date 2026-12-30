@@ -5,7 +5,7 @@ license: MIT
 compatibility: Needs git. Screenshots and demos also need a browser tool (agent-browser works best), and ffmpeg for videos and GIFs. The lab and unslop skills are optional.
 metadata:
   author: razgraf
-  version: "1.0.0"
+  version: "1.0.1"
 ---
 
 # Write PR description
